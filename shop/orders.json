@@ -37,5 +37,17 @@
         "after": 0
       }
     ]
+  },
+  {
+    "id": 45,
+    "status": "refunded",
+    "amount": 0,
+    "trace": [
+      {
+        "key": "refund-45",
+        "before": 10,
+        "after": 0
+      }
+    ]
   }
 ]

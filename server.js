@@ -244,7 +244,7 @@ app.post("/shop/ticket", async (req, res) => {
       return;
     }
     const preview = await dryRefund(String(req.body?.ticket ?? ""));
-    if (!preview.pending) {
+    if (!preview.order) {
       res.status(400).json({ error: "Order is missing." });
       return;
     }
