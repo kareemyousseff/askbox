@@ -271,6 +271,7 @@ app.post("/reject", async (req, res) => {
   res.json({ success: true, message: "Note rejected", cost: totalCost([], "rejected") });
 });
 
+// Listen
 app.listen(3000, () => {
   console.log("API on http://localhost:3000  — open the React app on http://localhost:5173");
 });
