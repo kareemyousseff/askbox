@@ -211,6 +211,8 @@ app.post("/invoice/reject", (req, res) => {
   res.json({ success: true, invoices: rejectInvoice() });
 });
 
+
+// Shop refund
 app.post("/shop/refund", async (req, res) => {
   try {
     const ticket = String(req.body?.ticket ?? "");
@@ -221,6 +223,7 @@ app.post("/shop/refund", async (req, res) => {
   }
 });
 
+// Shop refund approve
 app.post("/shop/refund/approve", (req, res) => {
   const pending = req.body?.pending;
   const orders = approveRefund(pending);
@@ -232,10 +235,12 @@ app.post("/shop/refund/approve", (req, res) => {
   res.json({ success: true, orders });
 });
 
+// Shop refund reject
 app.post("/shop/refund/reject", (req, res) => {
   res.json({ success: true, orders: rejectRefund() });
 });
 
+// Shop ticket
 app.post("/shop/ticket", async (req, res) => {
   try {
     const approved = Boolean(req.body?.approved);
