@@ -259,12 +259,14 @@ app.post("/shop/ticket", async (req, res) => {
   }
 });
 
+// Add note
 app.post("/approve", async (req, res) => {
   const { title, content } = req.body;
   const hits = await addNote(title, content);
   res.json({ success: hits.success, message: hits.message });
 });
 
+// Reject note
 app.post("/reject", async (req, res) => {
   res.json({ success: true, message: "Note rejected", cost: totalCost([], "rejected") });
 });
