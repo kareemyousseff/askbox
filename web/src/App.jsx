@@ -181,7 +181,7 @@ function App() {
         <textarea
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          placeholder="Say hello"
+          placeholder="Say hello there"
         />
         <button type="submit" disabled={waiting}>
           {waiting ? "Waiting..." : "Ask"}
