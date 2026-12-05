@@ -34,7 +34,7 @@ export const invoiceSchema = {
 };
 
 function totalOnPage(page) {
-  const line = String(page).match(/^total\s*:\s*(\d+(?:\.\d+)?)\s*$/im);
+  const line = String(page).match(/^total\s*:\s*\$?\s*(\d+(?:\.\d+)?)\s*$/im);
   if (!line) return null;
   return Number(line[1]);
 }
@@ -42,7 +42,7 @@ function totalOnPage(page) {
 function sumFailure(invoice) {
   if (invoice.total == null) return null;
   const sum = invoice.lineItems.reduce((total, item) => total + Number(item.amount), 0);
-  if (sum === invoice.total) return null;
+  if (Math.round(sum * 100) === Math.round(invoice.total * 100)) return null;
   return `Line items add up to ${sum}. Total is ${invoice.total}.`;
 }
 
@@ -119,7 +119,7 @@ export async function extractInvoice(page, generateContent, callCap = 2, fillCap
     reply: result.reply,
     failure: result.failure,
     trace: result.trace,
-    pending: result.failure ? result.invoice : null,
+    pending: result.invoice?.total == null ? null : result.invoice,
   };
 }
 
